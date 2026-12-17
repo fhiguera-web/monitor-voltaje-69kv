@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unifilar - Subestaciones Nivel 0 y 1</title>
+<style>
+ :root{
+   --bg:#e9edf3; --panel:#fafbfd; --panel-alto:#ffffff; --line:#d4dae4;
+   --txt:#161c26; --mut:#5a6577; --blue:#1f6fd0;
+   --green:#0f7a2e; --yellow:#96610a; --red:#bf2626;
+   --r:12px; --t1:.18s; --ease:cubic-bezier(.4,0,.2,1);
+   --sombra:0 1px 2px rgba(22,28,38,.06),0 1px 3px rgba(22,28,38,.04);
+ }
+ @media (prefers-reduced-motion: reduce){
+   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+   .flujo{stroke-dasharray:none!important}
+ }
+ *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);
+   font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+ header{padding:14px 22px;border-bottom:1px solid var(--line);display:flex;
+   align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+   background:var(--panel);box-shadow:var(--sombra);position:sticky;top:0;z-index:10}
+ h1{font-size:18px;margin:0;font-weight:600}
+ .sub{color:var(--mut);font-size:12px}
+ .wrap{padding:18px 22px 60px;max-width:1240px;margin:0 auto}
+ .volver{display:inline-block;color:var(--blue);text-decoration:none;font-size:13px;
+   border:1px solid var(--line);padding:8px 14px;border-radius:8px;background:var(--panel-alto);
+   transition:border-color var(--t1) var(--ease),background var(--t1) var(--ease)}
+ .volver:hover{border-color:var(--blue);background:rgba(31,111,208,.08)}
+ .volver:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+   padding:16px;margin-bottom:16px;box-shadow:var(--sombra)}
+ .panel h2{font-size:14px;margin:0 0 10px;color:var(--mut);font-weight:600;
+   text-transform:uppercase;letter-spacing:.5px}
+ .sub2{color:var(--mut);font-size:12px;line-height:1.6}
+ .lienzo{width:100%;overflow-x:auto}
+ svg{display:block;min-width:900px;width:100%;height:auto}
+ /* --- trazos del unifilar --- */
+ .cond{stroke:#4a5566;stroke-width:2;fill:none}
+ .barra{stroke:#161c26;stroke-width:5;stroke-linecap:round}
+ .simb{stroke:#4a5566;stroke-width:1.8;fill:var(--panel-alto)}
+ .et{font-size:11px;fill:var(--txt)}
+ .et-mut{font-size:10px;fill:var(--mut)}
+ .et-b{font-size:11.5px;fill:var(--txt);font-weight:600}
+ .et-kv{font-size:10px;fill:var(--blue);font-weight:600}
+ .viva{font-size:12.5px;font-weight:700}
+ .abierto{font-size:9.5px;fill:var(--red);font-weight:600}
+ /* --- animacion de flujo: trazo discontinuo que se desplaza --- */
+ .flujo{stroke-width:3.5;fill:none;stroke-linecap:round;
+   stroke-dasharray:9 13;animation:correr linear infinite}
+ @keyframes correr{ to{ stroke-dashoffset:-44 } }
+ .medidor circle{fill:var(--panel-alto);stroke:var(--blue);stroke-width:2}
+ .medidor text{font-size:9.5px;fill:var(--blue);font-weight:700}
+ .caja{fill:var(--panel-alto);stroke:var(--line);stroke-width:1;rx:6}
+ .leyenda{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:10px}
+ .leyenda span{display:flex;align-items:center;gap:6px}
+ .mini{width:22px;height:3px;border-radius:2px;display:inline-block}
+ .aviso{border-left:3px solid var(--yellow);background:rgba(150,97,10,.08);
+   border-radius:0 6px 6px 0;padding:10px 14px;font-size:12.5px;line-height:1.6}
+ table{width:100%;border-collapse:collapse;font-size:13px}
+ th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line);
+   white-space:nowrap;font-variant-numeric:tabular-nums}
+ th{color:var(--mut);font-weight:600;text-transform:uppercase;font-size:11px;font-variant-numeric:normal}
+ td:first-child,th:first-child{text-align:left}
+ .foot{color:var(--mut);font-size:11px;text-align:center;padding:14px}
+</style></head>
+<body>
+<header>
+ <div><h1>Unifilar &mdash; Subestaciones Nivel 0 y 1</h1>
+   <div class="sub">Topologia del estudio de coordinacion (enero 2026) con mediciones en vivo</div></div>
+ <a class="volver" href="index.html">&larr; Volver al tablero</a>
+</header>
+<div class="wrap">
+ <div class="panel">
+   <h2>Diagrama</h2>
+   <div class="lienzo">
+   <svg viewBox="0 0 1020 650" role="img" aria-labelledby="ti de">
+     <title id="ti">Unifilar de las subestaciones Nivel 0 y Nivel 1</title>
+     <desc id="de">Desde la barra de 69 kV alimentada por CNEL se derivan dos ramas: el transformador TR_N0 de 24 MVA hacia la barra de 13,8 kV del Nivel 0, y la linea COND_N0-N1 hacia el Nivel 1 con el transformador TR_N1 de 16 MVA. Los valores medidos se muestran en el texto de la tabla inferior.</desc>
+
+     <!-- ===== acometida CNEL ===== -->
+     <text x="510" y="20" class="et-b" text-anchor="middle">CNEL</text>
+     <text x="510" y="33" class="et-mut" text-anchor="middle">Icc 3F 3,83 kA / 1F 2,07 kA</text>
+     <path class="cond" d="M510,40 L510,70"/>
+     <rect class="simb" x="503" y="70" width="14" height="14"/>
+     <path class="cond" d="M510,84 L510,104"/>
+     <rect class="simb" x="503" y="104" width="14" height="14"/>
+     <text x="526" y="83" class="et-mut">OCR</text>
+     <text x="526" y="117" class="et-mut">OCR</text>
+     <path class="cond" d="M510,118 L510,150"/>
+     <path class="flujo" id="f-tot" d="M510,40 L510,150"/>
+     <rect class="simb" x="503" y="70" width="14" height="14"/>
+     <rect class="simb" x="503" y="104" width="14" height="14"/>
+
+     <!-- medidor principal .250 -->
+     <g class="medidor"><circle cx="560" cy="134" r="13"/><text x="560" y="138" text-anchor="middle">M</text></g>
+     <path class="cond" d="M517,134 L547,134" stroke-dasharray="3 3"/>
+     <text x="578" y="131" class="et-mut">186.3.119.250</text>
+     <text x="578" y="143" class="et-mut">PRINCIPAL (total)</text>
+
+     <!-- ===== barra 69 kV Nivel 0 ===== -->
+     <path class="barra" d="M150,150 L880,150"/>
+     <text x="150" y="141" class="et-b">B_N0-HV</text>
+     <text x="213" y="141" class="et-kv">69 kV</text>
+
+     <!-- ===== RAMA IZQUIERDA: TR_N0 (Planta 2) ===== -->
+     <path class="cond" d="M300,150 L300,470"/>
+     <path class="flujo" id="f-p2" d="M300,150 L300,470"/>
+     <circle class="simb" cx="300" cy="180" r="9"/><text x="300" y="184" class="et" text-anchor="middle">R</text>
+     <rect class="simb" x="293" y="205" width="14" height="14"/>
+     <!-- transformador: dos circulos entrelazados -->
+     <circle class="simb" cx="300" cy="258" r="17" fill="none"/>
+     <circle class="simb" cx="300" cy="278" r="17" fill="none"/>
+     <text x="325" y="258" class="et-b">TR_N0</text>
+     <text x="325" y="271" class="et-mut">20/24 MVA  ONAN/ONAF</text>
+     <text x="325" y="283" class="et-mut">69 / 13,8 kV</text>
+     <circle class="simb" cx="300" cy="320" r="9"/><text x="300" y="324" class="et" text-anchor="middle">R</text>
+     <rect class="simb" x="293" y="345" width="14" height="14"/>
+     <!-- medidor planta 2 -->
+     <g class="medidor"><circle cx="240" cy="200" r="13"/><text x="240" y="204" text-anchor="middle">M</text></g>
+     <path class="cond" d="M253,200 L293,200" stroke-dasharray="3 3"/>
+     <text x="150" y="197" class="et-mut">186.3.119.251</text>
+     <text x="150" y="209" class="et-mut">PLANTA 2</text>
+
+     <!-- barra 13,8 kV Nivel 0 -->
+     <path class="barra" d="M160,470 L470,470"/>
+     <text x="160" y="461" class="et-b">B_N0-MV</text>
+     <text x="228" y="461" class="et-kv">13,8 kV</text>
+     <!-- salidas Nivel 0 -->
+     <path class="cond" d="M200,470 L200,530"/>
+     <rect class="simb" x="193" y="487" width="14" height="14"/>
+     <rect class="caja" x="176" y="530" width="48" height="30"/>
+     <text x="200" y="549" class="et" text-anchor="middle">BICIS-II</text>
+     <path class="cond" d="M310,470 L310,530"/>
+     <circle class="simb" cx="310" cy="495" r="11" fill="none"/>
+     <circle class="simb" cx="310" cy="508" r="11" fill="none"/>
+     <rect class="caja" x="284" y="530" width="52" height="30"/>
+     <text x="310" y="543" class="et" text-anchor="middle">SSAA</text>
+     <text x="310" y="554" class="et-mut" text-anchor="middle">T4 0,5 MVA</text>
+     <path class="cond" d="M420,470 L420,530"/>
+     <rect class="simb" x="413" y="487" width="14" height="14"/>
+     <text x="432" y="497" class="abierto">abierto</text>
+     <rect class="caja" x="396" y="530" width="48" height="30"/>
+     <text x="420" y="549" class="et" text-anchor="middle">GEN_II</text>
+
+     <!-- ===== RAMA DERECHA: Nivel 1 (Planta 1) ===== -->
+     <path class="cond" d="M720,150 L720,240"/>
+     <path class="flujo" id="f-p1" d="M720,150 L720,240"/>
+     <circle class="simb" cx="720" cy="180" r="9"/><text x="720" y="184" class="et" text-anchor="middle">R</text>
+     <rect class="simb" x="713" y="205" width="14" height="14"/>
+     <text x="737" y="214" class="et-mut">COND_N0-N1</text>
+     <!-- medidor virtual planta 1 -->
+     <g class="medidor"><circle cx="800" cy="180" r="13" stroke-dasharray="3 3"/><text x="800" y="184" text-anchor="middle">M</text></g>
+     <path class="cond" d="M733,180 L787,180" stroke-dasharray="3 3"/>
+     <text x="818" y="177" class="et-mut">PLANTA 1</text>
+     <text x="818" y="189" class="et-mut">derivada por diferencia</text>
+
+     <!-- barra 69 kV Nivel 1 -->
+     <path class="barra" d="M610,240 L900,240"/>
+     <text x="610" y="231" class="et-b">B_NIVEL1-HV</text>
+     <text x="700" y="231" class="et-kv">69 kV</text>
+     <path class="cond" d="M720,240 L720,480"/>
+     <path class="flujo" id="f-p1b" d="M720,240 L720,480"/>
+     <rect class="simb" x="713" y="265" width="14" height="14"/>
+     <text x="737" y="276" class="et-mut">OCR</text>
+     <circle class="simb" cx="720" cy="330" r="17" fill="none"/>
+     <circle class="simb" cx="720" cy="350" r="17" fill="none"/>
+     <text x="745" y="330" class="et-b">TR_N1</text>
+     <text x="745" y="343" class="et-mut">12/16 MVA  ONAN/ONAF</text>
+     <text x="745" y="355" class="et-mut">69 / 13,8 kV</text>
+     <!-- diferencial 87 -->
+     <circle class="simb" cx="640" cy="340" r="13"/><text x="640" y="344" class="et" text-anchor="middle">87</text>
+     <path class="cond" d="M653,340 L703,340" stroke-dasharray="2 3"/>
+     <circle class="simb" cx="720" cy="395" r="9"/><text x="720" y="399" class="et" text-anchor="middle">R</text>
+     <rect class="simb" x="713" y="420" width="14" height="14"/>
+
+     <!-- barra 13,8 kV Nivel 1 -->
+     <path class="barra" d="M580,480 L930,480"/>
+     <text x="580" y="471" class="et-b">B_NIVEL1-MV</text>
+     <text x="678" y="471" class="et-kv">13,8 kV</text>
+     <path class="cond" d="M625,480 L625,540"/>
+     <rect class="simb" x="618" y="497" width="14" height="14"/>
+     <rect class="caja" x="601" y="540" width="48" height="30"/>
+     <text x="625" y="559" class="et" text-anchor="middle">BICIS-I</text>
+     <path class="cond" d="M750,480 L750,540"/>
+     <rect class="simb" x="743" y="497" width="14" height="14"/>
+     <rect class="caja" x="718" y="540" width="64" height="30"/>
+     <text x="750" y="559" class="et-b" text-anchor="middle">INBALNOR</text>
+     <path class="cond" d="M880,480 L880,540"/>
+     <rect class="simb" x="873" y="497" width="14" height="14"/>
+     <text x="892" y="507" class="abierto">abierto</text>
+     <rect class="caja" x="856" y="540" width="48" height="30"/>
+     <text x="880" y="559" class="et" text-anchor="middle">GEN_I</text>
+
+     <!-- valores en vivo sobre cada rama -->
+     <text id="vv-total" x="510" y="600" class="viva" text-anchor="middle">--</text>
+     <text id="vv-p2" x="300" y="600" class="viva" text-anchor="middle">--</text>
+     <text id="vv-p1" x="800" y="600" class="viva" text-anchor="middle">--</text>
+     <text x="510" y="616" class="et-mut" text-anchor="middle">PRINCIPAL</text>
+     <text x="300" y="616" class="et-mut" text-anchor="middle">PLANTA 2 (Nivel 0)</text>
+     <text x="800" y="616" class="et-mut" text-anchor="middle">PLANTA 1 (Nivel 1)</text>
+   </svg>
+   </div>
+   <div class="leyenda">
+     <span><i class="mini" style="background:#0f7a2e"></i> carga normal</span>
+     <span><i class="mini" style="background:#96610a"></i> sobre el 75 % del arranque del rele</span>
+     <span><i class="mini" style="background:#bf2626"></i> sobre el 90 %</span>
+     <span>Grosor y velocidad del flujo proporcionales a la corriente medida</span>
+   </div>
+ </div>
+
+ <div class="panel">
+   <h2>Mediciones en vivo</h2>
+   <div class="lienzo"><table>
+     <thead><tr><th>Punto</th><th>Origen</th><th>Tension</th><th>Corriente</th><th>kW</th><th>kVA</th><th>FP</th><th>Carga</th><th>% arranque rele</th></tr></thead>
+     <tbody id="tabla"></tbody>
+   </table></div>
+   <div class="sub2" id="sello" style="margin-top:10px"></div>
+ </div>
+
+ <div class="panel">
+   <h2>Alcance de este diagrama</h2>
+   <div class="aviso" id="alcance">
+     <b>La topologia proviene del estudio de coordinacion de enero 2026</b> (SUB_SDMH-REP-2026-01, Ilustracion 2).
+     Las <b>posiciones de interruptores y seccionadores son las del modelo de ese estudio, no telemetria</b>:
+     el sistema mide tension, corriente y potencia, pero no lee el estado real de la aparamenta. Si hoy hubiera
+     una maniobra distinta, el dibujo no lo reflejaria. Las ramas marcadas como <i>abierto</i> (GEN_I y GEN_II)
+     estan asi en el modelo del estudio.
+     <br><br>
+     <b>Planta 1 no tiene medidor propio:</b> su valor sale de restar Planta 2 del Principal. Por eso su simbolo
+     va con trazo discontinuo. Las potencias activa y reactiva se restan; los kVA y la corriente se recomponen,
+     porque son magnitudes fasoriales.
+   </div>
+ </div>
+</div>
+<div class="foot" id="foot"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const C_OK='#12903a', C_WARN='#d3900c', C_BAD='#cf3030';
+function n(x,d){ return (x==null?'--':Number(x).toFixed(d===undefined?1:d)); }
+function mil(x){ return x==null?'--':Math.round(x).toLocaleString('es-EC'); }
+
+// Color segun cuanto se acerca la corriente al arranque del rele: es el
+// limite que de verdad decide si algo dispara, no la capacidad termica.
+function colorRama(P){
+  const R=P&&P.rele, i=P&&P.live&&P.live.iavg;
+  if(!R||!R.fase||i==null) return C_OK;
+  const pct=Math.abs(i)/R.fase.pickup_A*100;
+  return pct>=90?C_BAD:(pct>=75?C_WARN:C_OK);
+}
+// La velocidad del trazo representa la corriente: mas carga, mas rapido.
+// Se acota entre 0,8 y 6 s por ciclo para que ni se congele ni maree.
+function animar(id,P,imax){
+  const el=$(id); if(!el) return;
+  const i=P&&P.live?Math.abs(P.live.iavg||0):0;
+  const frac=imax>0?Math.min(1,i/imax):0;
+  el.style.stroke=colorRama(P);
+  el.style.strokeWidth=(2.2+frac*3.6).toFixed(1);
+  el.style.animationDuration=(6-frac*5.2).toFixed(2)+'s';
+  el.style.opacity=i>0.5?1:0.25;
+}
+
+async function tick(){
+  try{
+    const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+    const d=await r.json();
+    const P=d.plantas||{};
+    const tot=P.total, p1=P.planta1, p2=P.planta2;
+    const imax=Math.max(...[tot,p1,p2].map(x=>x&&x.live?Math.abs(x.live.iavg||0):0),1);
+
+    animar('f-tot',tot,imax); animar('f-p2',p2,imax); animar('f-p1',p1,imax); animar('f-p1b',p1,imax);
+
+    const rot=(el,P)=>{ if(!P||!P.live){ $(el).textContent='--'; return; }
+      $(el).textContent=n(P.live.iavg,1)+' A  ·  '+mil(P.live.kva)+' kVA';
+      $(el).style.fill=colorRama(P); };
+    rot('vv-total',tot); rot('vv-p2',p2); rot('vv-p1',p1);
+
+    const tb=$('tabla'); tb.innerHTML='';
+    [['Principal (B_N0-HV)',tot],['Planta 2 — Nivel 0 (TR_N0)',p2],['Planta 1 — Nivel 1 (TR_N1)',p1]].forEach(([nom,X])=>{
+      if(!X||!X.live) return;
+      const L=X.live, R=X.rele;
+      const pct=(R&&R.fase&&L.iavg!=null)?(Math.abs(L.iavg)/R.fase.pickup_A*100):null;
+      tb.innerHTML+='<tr><td>'+nom+'</td><td>'+(X.medidor||'')+'</td>'+
+        '<td>'+(L.v!=null?(L.v/1000).toFixed(2)+' kV':'--')+'</td>'+
+        '<td>'+n(L.iavg,1)+' A</td><td>'+mil(L.kw)+'</td><td>'+mil(L.kva)+'</td>'+
+        '<td>'+n(L.fp,3)+'</td><td>'+n(L.carga,1)+' % de '+X.nominalMVA+' MVA</td>'+
+        '<td'+(pct!=null?' style="color:'+colorRama(X)+';font-weight:600"':'')+'>'+
+        (pct!=null?n(pct,1)+' % de '+R.fase.pickup_A+' A':'--')+'</td></tr>';
+    });
+    $('sello').textContent='Datos publicados el '+d.updated+'. La pagina publica se actualiza cada ~6 min; el tablero de planta mide cada 10 s.';
+    $('foot').textContent='Topologia: estudio de coordinacion enero 2026 · Mediciones: ION 8650';
+  }catch(e){ $('sello').textContent='No se pudieron leer los datos: '+e.message; }
+}
+tick(); setInterval(tick,30000);
+</script>
+</body></html>
